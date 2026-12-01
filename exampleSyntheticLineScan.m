@@ -6,7 +6,7 @@
 %
 % Two modes are generated from a 5-cycle Hann-windowed toneburst:
 %   mode 1 ("A0-like"): dispersive, Cp ~= Cg
-%   mode 2 ("S0-like"): nearly non-dispersive, Cp ~ Cg
+%   mode 2 ("S0-like"): weakly dispersive at this frequency-thickness, Cp ~ Cg
 % Each mode uses a first-order (linear) dispersion relation around fc, so its
 % phase velocity at fc is exactly Cp and its envelope travels at exactly Cg.
 % A 1/sqrt(r) amplitude decay mimics geometric spreading.
