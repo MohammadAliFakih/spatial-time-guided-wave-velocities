@@ -11,14 +11,14 @@ close all
 clc
 
 %% inputs to change
-fr = 50;                                   % centre frequency [kHz]
+fr = 150;                                  % centre frequency [kHz]
 lineScan = 'hortLineScan_normalized';      % 'hortLineScan_normalized', or 'vertLineScan_normalized' (area scans only)
 
 % Data file: give its name directly (e.g. a file saved by prepareLineScan.m) ...
-dataFile = 'synthetic_50kHz_lineScan.mat';
+dataFile = 'synthetic_150kHz_lineScan.mat';
 % ... or set dataFile = '' to build the name from the experiment details below, as in
 % <statePrefix><plateName>_<fr>kHz_areaScan_<measurmentTimeNeeded>mus_<actuator>.mat
-% (e.g. 'H_myPlate_50kHz_areaScan_800mus_PZT1.mat', the naming used for laser-vibrometer area scans)
+% (e.g. 'H_myPlate_150kHz_areaScan_400mus_PZT1.mat', the naming used for laser-vibrometer area scans)
 plateName = 'myPlate';      % plate/specimen name
 actuator  = 'PZT1';         % actuator label, e.g. 'PZT1', 'PZT2'
 statePrefix = 'H_';         % 'H_' (healthy), 'D_', 'D1_', or 'D2_' (damaged); first part of the file name

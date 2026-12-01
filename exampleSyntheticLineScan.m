@@ -15,9 +15,9 @@
 % Dispersion Calculator layout (synthetic_dispersionCurves.mat), so the f-k
 % script can overlay them.
 %
-% Checked on 01/12/2026 with the defaults below:
-%   A0 Cg = 1050.0 m/s (true 1050), S0 Cg = 1887.6 m/s (true 1897),
-%   A0 Cp = 694.1 m/s (true 690), f-k: A0 k at 50 kHz = 0.457 rad/mm (true 0.455).
+% Checked on 01/12/2026 with the defaults below (true values in brackets):
+%   A0: Cg = 2835.3 m/s (2835), Cp = 1813.7 m/s (1799); S0: Cg = 5302.5 m/s (5304), Cp = 5335.0 m/s (5336)
+%   f-k at 150 kHz: A0 k = 0.527 rad/mm (0.524), S0 k = 0.176 rad/mm (0.177)
 %
 % Requires: prepareLineScan.m (same folder).
 
@@ -26,17 +26,19 @@ close all
 clc
 
 %% inputs to change
-fc_kHz       = 50;            % centre frequency [kHz]
+fc_kHz       = 150;           % centre frequency [kHz]
 nCycles      = 5;             % number of cycles in the Hann-windowed toneburst
-Fs_MHz       = 1.28;          % sampling rate [MHz]
-Nt           = 1024;          % number of time samples (even)
-pos_mm       = linspace(-116,116,125); % sensor positions [mm] (odd number of points)
-actuator_mm  = -102.5;        % actuator position on the same axis [mm]
+Fs_MHz       = 2.56;          % sampling rate [MHz]
+Nt           = 1024;          % number of time samples (400 us)
+pos_mm       = -20:1:480;     % sensor positions [mm] (1 mm step)
+actuator_mm  = 0;             % actuator position on the same axis [mm]
 name         = 'synthetic';   % used in the saved file names
-th_mm        = 4;             % nominal plate thickness [mm], only used to write the dispersion-curve file
+th_mm        = 3;             % plate thickness [mm], used to write the dispersion-curve file
 
-modes(1).name = 'A0'; modes(1).cp = 690;  modes(1).cg = 1050; modes(1).amp = 1.0; % [m/s]
-modes(2).name = 'S0'; modes(2).cp = 1897; modes(2).cg = 1897; modes(2).amp = 0.3; % [m/s]
+% Cp and Cg at fc for a 3 mm aluminium plate (E = 68.9 GPa, nu = 0.33, rho = 2700 kg/m^3)
+% at 150 kHz, from the Rayleigh-Lamb equations; amp = relative out-of-plane amplitude
+modes(1).name = 'A0'; modes(1).cp = 1799; modes(1).cg = 2835; modes(1).amp = 1.0; % [m/s]
+modes(2).name = 'S0'; modes(2).cp = 5336; modes(2).cg = 5304; modes(2).amp = 0.3; % [m/s]
 
 %% excitation
 fc   = fc_kHz*1e3;
@@ -84,7 +86,7 @@ plotSpatialTimeImage_normalized(pos_mm, tm, data/max(abs(data(:))), 1, -1, 1, 'S
 plotSpatialTimeImage_logarithmicScale(pos_mm, tm, data/max(abs(data(:))), 2, 0, 1, 'Synthetic line scan, log scale')
 
 %% what to enter and what to expect
-xClick = 20; xEnd = 110;                 % suggested tracking start and fit end [mm]
+xClick = 150; xEnd = 450;                % suggested tracking start and fit end [mm]
 r1 = (xClick - actuator_mm)*1e-3;
 fprintf('\n================ GUIDED TEST ================\n')
 fprintf('The default inputs of the Cg, Cp and f-k scripts already match this example\n')
@@ -95,8 +97,11 @@ for m = 1:numel(modes)
     fprintf('  Cg run: envelope threshold 0.02-0.05; click the green marker at x ~ %g mm, t ~ %.0f us;\n', xClick, tEnv)
     fprintf('          speed-calculation domain [%g %g]\n', xClick, xEnd)
 end
-fprintf('\nCp run (A0): threshold -2.5; click a fringe near x ~ 60 mm, t ~ %.0f us; domain [60 110]\n', ...
-        1e6*(Tb/2 + (60 - actuator_mm)*1e-3/modes(1).cg) - 10)
+fprintf('\nCp run (A0): threshold -2.5; click a fringe near x ~ 200 mm, t ~ %.0f us; domain [200 250]\n', ...
+        1e6*(Tb/2 + (200 - actuator_mm)*1e-3/modes(1).cg))
+fprintf(['  A fringe lives only while it crosses its packet, over about N*Cp*Cg/(f*(Cg-Cp)) = %.0f mm here,\n' ...
+         '  so keep the Cp domain well below this (S0, with Cp ~ Cg, allows much longer domains).\n'], ...
+        1e3*nCycles*modes(1).cp*modes(1).cg/(fc*(modes(1).cg - modes(1).cp)))
 fprintf(['f-k (plotFrequencyWavenumber_2D.m, th = %g): the ridges should follow the white curves;\n' ...
          '  at %g kHz, A0 at k = 2*pi*f/Cp = %.3f rad/mm and S0 at %.3f rad/mm.\n'], th_mm, fc_kHz, w0/modes(1).cp/1e3, w0/modes(2).cp/1e3)
 fprintf('Expected: results within about 1%% of the true values.\n')

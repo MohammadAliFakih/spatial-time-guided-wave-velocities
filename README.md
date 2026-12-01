@@ -61,7 +61,7 @@ For the f-k overlay, set `dispersionFile` and the plate thickness `th`. The disp
 
 - **Picking a packet**: the Cg and Cp scripts ask you to export a data tip (`cursor_info`) on a detected peak. Tracking runs from that point towards increasing position, so click at the end of the region nearest the actuator.
 - **Missed peaks**: positions where the tracked peak falls below the threshold are skipped (with a warning) and excluded from the fits.
-- **Experiment-details naming**: instead of giving `dataFile`, you can set `dataFile = ''` and fill in `statePrefix`, `plateName`, `actuator`, `measurmentTimeNeeded` (and, in the f-k script, `excitation` and `description`). The scripts then load a file named like `H_myPlate_50kHz_areaScan_800mus_PZT1.mat`, which is convenient for series of experiments on several plates, actuators and damage states.
+- **Experiment-details naming**: instead of giving `dataFile`, you can set `dataFile = ''` and fill in `statePrefix`, `plateName`, `actuator`, `measurmentTimeNeeded` (and, in the f-k script, `excitation` and `description`). The scripts then load a file named like `H_myPlate_150kHz_areaScan_400mus_PZT1.mat`, which is convenient for series of experiments on several plates, actuators and damage states.
 - **Row order**: `flipLineScan = 1` flips the rows of the line scan, e.g. for laser-vibrometer area scans whose scan order is reversed with respect to the position vector.
 
 ## Acknowledgements
