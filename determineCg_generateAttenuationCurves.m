@@ -10,7 +10,7 @@
 close all
 clc
 
-%% inputs to change
+%% Inputs to change
 fr = 150;                                  % centre frequency [kHz]
 lineScan = 'hortLineScan_normalized';      % 'hortLineScan_normalized', or 'vertLineScan_normalized' (area scans only)
 
@@ -262,7 +262,7 @@ end
 saveName = [saveName,'_',lineScan,'_Cg_',mode,'_trial',num2str(trialNumber)];
 save(saveName)
 
-%% from Matlab-generated code
+%% From Matlab-generated code
 %-------------------------------------------------------------------------%
 function setLineOrder(axesh1, newLine1, associatedLine1)
 %SETLINEORDER(AXESH1,NEWLINE1,ASSOCIATEDLINE1)
@@ -431,4 +431,4 @@ else
         s1 = sprintf(format2,s1,0);
     end
 end
-end
+end
