@@ -25,7 +25,7 @@ clear
 close all
 clc
 
-%% inputs to change
+%% Inputs to change
 fc_kHz       = 150;           % centre frequency [kHz]
 nCycles      = 5;             % number of cycles in the Hann-windowed toneburst
 Fs_MHz       = 2.56;          % sampling rate [MHz]
@@ -40,7 +40,7 @@ th_mm        = 3;             % plate thickness [mm], used to write the dispersi
 modes(1).name = 'A0'; modes(1).cp = 1799; modes(1).cg = 2835; modes(1).amp = 1.0; % [m/s]
 modes(2).name = 'S0'; modes(2).cp = 5336; modes(2).cg = 5304; modes(2).amp = 0.3; % [m/s]
 
-%% excitation
+%% Excitation
 fc   = fc_kHz*1e3;
 Fs   = Fs_MHz*1e6;
 Nfft = 8*2^nextpow2(Nt);                 % long FFT to avoid wrap-around
@@ -51,7 +51,7 @@ B    = fft(burst);
 f    = (0:Nfft-1)*Fs/Nfft;  f(f > Fs/2) = f(f > Fs/2) - Fs;  % two-sided frequency axis
 w    = 2*pi*f;  w0 = 2*pi*fc;
 
-%% propagation: u(x,t) = sum over modes of IFFT[ B(w) exp(-i k(w) r) ] / sqrt(r)
+%% Propagation: u(x,t) = sum over modes of IFFT[ B(w) exp(-i k(w) r) ] / sqrt(r)
 tm   = (0:Nt-1)/Fs;                      % [s]
 data = zeros(numel(pos_mm),Nt);
 for i = 1:numel(pos_mm)
@@ -65,10 +65,10 @@ for i = 1:numel(pos_mm)
     data(i,:) = u(1:Nt);
 end
 
-%% save in the format of the codes
+%% Save in the format of the codes
 fileName = prepareLineScan(pos_mm, tm, data, fc_kHz, name, actuator_mm);
 
-%% exact dispersion curves of the synthetic modes, in the Dispersion Calculator layout
+%% Exact dispersion curves of the synthetic modes, in the Dispersion Calculator layout
 % 7 columns per mode: f*d [MHz*mm], Cp [m/ms], Cg [m/ms], (unused), (unused), (unused), k [rad/mm]
 fd = linspace(0.2, 2, 200).'*fc*1e-6*th_mm;          % from 0.2 fc to 2 fc
 wd = 2*pi*fd/th_mm*1e6;                              % angular frequency [rad/s]
@@ -81,11 +81,11 @@ S_Shear = array2table([noMode, noMode, noMode, noMode]);     % no SH modes in th
 A_Shear = array2table([noMode, noMode, noMode]);
 save('synthetic_dispersionCurves.mat','A_Lamb','S_Lamb','S_Shear','A_Shear');
 
-%% quick look (natural order, no flipping in these functions)
+%% Quick look (natural order, no flipping in these functions)
 plotSpatialTimeImage_normalized(pos_mm, tm, data/max(abs(data(:))), 1, -1, 1, 'Synthetic line scan')
 plotSpatialTimeImage_logarithmicScale(pos_mm, tm, data/max(abs(data(:))), 2, 0, 1, 'Synthetic line scan, log scale')
 
-%% what to enter and what to expect
+%% What to enter and what to expect
 xClick = 150; xEnd = 450;                % suggested tracking start and fit end [mm]
 r1 = (xClick - actuator_mm)*1e-3;
 fprintf('\n================ GUIDED TEST ================\n')
