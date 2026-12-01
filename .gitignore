@@ -1,0 +1,5 @@
+# MATLAB autosaves and data
+*.asv
+*.mat
+*.fig
+*.mp4
