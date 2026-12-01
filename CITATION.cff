@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use these codes, please cite the article below."
+title: "Spatial-time guided-wave velocities: group and phase velocities from spatial-time plots of guided-wave line scans"
+type: software
+authors:
+  - family-names: Fakih
+    given-names: Mohammad Ali
+license: MIT
+keywords:
+  - guided waves
+  - Lamb waves
+  - group velocity
+  - phase velocity
+  - dispersion
+  - laser Doppler vibrometry
+  - SLDV
+  - Lamb wave dispersion
+  - frequency-wavenumber
+  - nondestructive evaluation
+  - structural health monitoring
+  - MATLAB
+preferred-citation:
+  type: article
+  title: "A comprehensive analysis of guided-wave propagation in 3D-printed PLA plates with different infill densities – Experimental study"
+  authors:
+    - family-names: Fakih
+      given-names: Mohammad Ali
+    - family-names: Singh
+      given-names: Shishir Kumar
+    - family-names: Mustapha
+      given-names: Samir
+    - family-names: Radzienski
+      given-names: Maciej
+    - family-names: Malinowski
+      given-names: Paweł H.
+  journal: "Mechanical Systems and Signal Processing"
+  volume: 202
+  start: 110645
+  year: 2023
+  doi: "10.1016/j.ymssp.2023.110645"
