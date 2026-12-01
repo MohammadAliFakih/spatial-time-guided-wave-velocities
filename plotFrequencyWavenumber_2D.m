@@ -10,7 +10,7 @@ close all
 clear
 clc
 
-%% inputs to change
+%% Inputs to change
 fr = 150; % centre frequency [kHz]
 fr_plot = fr; % frequency at which the wavenumber slice is plotted [kHz]
 lineScan = 'hortLineScan_normalized'; % 'hortLineScan_normalized', or 'vertLineScan_normalized' (area scans only)
@@ -212,4 +212,4 @@ dataMatrix_FFT2 = dataMatrix_FFT2/max(dataMatrix_FFT2(:));
 % saveName = [saveName,'_',lineScan,'_fkPlot'];
 % save(saveName)
 
-plotFKimages_2D
+plotFKimages_2D
