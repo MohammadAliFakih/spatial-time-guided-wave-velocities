@@ -68,7 +68,7 @@ For the f-k overlay, set `dispersionFile` and the plate thickness `th`. The disp
 
 Dispersion curves for the f-k overlay can be computed with the [Dispersion Calculator](https://www.dlr.de/en/zlp/about-us/the-institute/site-augsburg/dispersion-calculator-an-open-source-software-for-the-calculation-of-dispersion-curves-and-mode-shapes-of-guided-waves) by Armin Huber (DLR); please cite: A. Huber, *The Dispersion Calculator: A Free Software for Calculating Dispersion Curves of Guided Waves*, 20th World Conference on Non-Destructive Testing (WCNDT), 2024.
 
-The author thanks Dr Mohammad Harb, whose code for spatial-time plots and f-k filtering was the starting point of these codes; Dr Maciej Radzienski for his guidance on the 2D/3D FFT analysis; Dr Paweł H. Malinowski for the insight that the fringes follow the phase velocity and for his supervision during the author's postdoctoral position (2021-2023); and Dr Samir Mustapha for his teaching, supervision and guidance throughout the author's PhD, where these codes started to emerge.
+The author thanks Dr Samir Mustapha for his teaching, supervision and guidance throughout the author's PhD, where these codes started to emerge; Dr Mohammad Harb, whose code for spatial-time plots and f-k filtering was the starting point of these codes; Dr Maciej Radzienski for his guidance on the 2D/3D FFT analysis; and Dr Paweł H. Malinowski for the insight that the fringes follow the phase velocity and for his supervision during the author's postdoctoral position (2021-2023).
 
 ## License
 
