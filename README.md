@@ -48,10 +48,10 @@ The default inputs of the three scripts match the example, and the example print
 ```matlab
 % pos_mm: positions along the line [mm] (uniform), t_s: time [s] (uniform, 0 = start of excitation)
 % v: Nx x Nt out-of-plane velocity or displacement (rows = positions)
-prepareLineScan(pos_mm, t_s, v, 100, 'myPlate', actuatorPos_mm);   % saves myPlate_100kHz_lineScan.mat
+prepareLineScan(pos_mm, t_s, v, 150, 'myPlate', actuatorPos_mm);   % saves myPlate_150kHz_lineScan.mat
 ```
 
-Then set `dataFile = 'myPlate_100kHz_lineScan.mat'` and `fr` at the top of the scripts. The helper orders the line so that the actuator is at the low-position end and the waves travel towards increasing position; keep `flipLineScan = 0` for these files.
+Then set `dataFile = 'myPlate_150kHz_lineScan.mat'` and `fr` at the top of the scripts. The helper orders the line so that the actuator is at the low-position end and the waves travel towards increasing position; keep `flipLineScan = 0` for these files.
 
 Recommended sampling: at least 10 points per period in time (≥ 10 × fc) and a spatial step well below the shortest wavelength.
 

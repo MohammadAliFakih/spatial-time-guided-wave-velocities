@@ -82,7 +82,7 @@ A_Shear = array2table([noMode, noMode, noMode]);
 save('synthetic_dispersionCurves.mat','A_Lamb','S_Lamb','S_Shear','A_Shear');
 
 %% Quick look (natural order, no flipping in these functions)
-plotSpatialTimeImage_normalized(pos_mm, tm, data/max(abs(data(:))), 1, -1, 1, 'Synthetic line scan')
+plotSpatialTimeImage_normalized(pos_mm, tm, data/max(abs(data(:))), 1, 0, 1, 'Synthetic line scan') % colour limits [0 1]*max: positive half of the signal
 plotSpatialTimeImage_logarithmicScale(pos_mm, tm, data/max(abs(data(:))), 2, 0, 1, 'Synthetic line scan, log scale')
 
 %% What to enter and what to expect

@@ -11,7 +11,7 @@ function fileName = prepareLineScan(pos_mm, t_s, data, fr_kHz, name, actuatorPos
 %   t_s            time vector [s], uniformly spaced (ideally t = 0 at the start of excitation)
 %   data           out-of-plane velocity (or displacement), Nx x Nt (rows = positions,
 %                  columns = time); Nt x Nx is accepted and transposed
-%   fr_kHz         centre frequency of the excitation [kHz], e.g. 100
+%   fr_kHz         centre frequency of the excitation [kHz], e.g. 150
 %   name           short name without spaces, e.g. 'myPlate'
 %   actuatorPos_mm position of the actuator on the same axis [mm]
 %
