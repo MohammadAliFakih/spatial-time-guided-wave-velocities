@@ -15,8 +15,8 @@
 % Dispersion Calculator layout (synthetic_dispersionCurves.mat), so the f-k
 % script can overlay them.
 %
-% Checked on 01/12/2026 with the defaults below (true values in brackets):
-%   A0: Cg = 2835.3 m/s (2835), Cp = 1813.7 m/s (1799); S0: Cg = 5302.5 m/s (5304), Cp = 5335.0 m/s (5336)
+% Checked on 02/12/2026 with the defaults below (true values in brackets):
+%   A0: Cg = 2834.3 m/s (2835), Cp = 1813.7 m/s (1799); S0: Cg = 5302.3 m/s (5304), Cp = 5335.6 m/s (5336)
 %   f-k at 150 kHz: A0 k = 0.527 rad/mm (0.524), S0 k = 0.176 rad/mm (0.177)
 %
 % Requires: prepareLineScan.m (same folder).
@@ -34,6 +34,7 @@ pos_mm       = -20:1:480;     % sensor positions [mm] (1 mm step)
 actuator_mm  = 0;             % actuator position on the same axis [mm]
 name         = 'synthetic';   % used in the saved file names
 th_mm        = 3;             % plate thickness [mm], used to write the dispersion-curve file
+noiseLevel   = 1e-4;          % white noise relative to the maximum amplitude (0: no noise)
 
 % Cp and Cg at fc for a 3 mm aluminium plate (E = 68.9 GPa, nu = 0.33, rho = 2700 kg/m^3)
 % at 150 kHz, from the Rayleigh-Lamb equations; amp = relative out-of-plane amplitude
@@ -50,6 +51,14 @@ burst = (tb <= Tb).*sin(2*pi*fc*tb).*(0.5 - 0.5*cos(2*pi*tb/Tb));
 B    = fft(burst);
 f    = (0:Nfft-1)*Fs/Nfft;  f(f > Fs/2) = f(f > Fs/2) - Fs;  % two-sided frequency axis
 w    = 2*pi*f;  w0 = 2*pi*fc;
+% Keep only the band of the burst (0.2 fc to 1.8 fc, cosine tapers at both ends): the linear
+% dispersion relation below is only meant to hold around fc, and outside this band it would
+% spread a weak, non-causal background over all times and positions
+fBand = abs(f)/fc;
+band  = (fBand >= 0.4 & fBand <= 1.6) ...
+      + (fBand > 0.2 & fBand < 0.4).*(0.5 - 0.5*cos(pi*(fBand - 0.2)/0.2)) ...
+      + (fBand > 1.6 & fBand < 1.8).*(0.5 + 0.5*cos(pi*(fBand - 1.6)/0.2));
+B    = B.*band;
 
 %% Propagation: u(x,t) = sum over modes of IFFT[ B(w) exp(-i k(w) r) ] / sqrt(r)
 tm   = (0:Nt-1)/Fs;                      % [s]
@@ -64,6 +73,8 @@ for i = 1:numel(pos_mm)
     u = real(ifft(B.*U))/sqrt(r*1e3 + 10);
     data(i,:) = u(1:Nt);
 end
+rng(0); % reproducible noise
+data = data + noiseLevel*max(abs(data(:)))*randn(size(data));
 
 %% Save in the format of the codes
 fileName = prepareLineScan(pos_mm, tm, data, fc_kHz, name, actuator_mm);

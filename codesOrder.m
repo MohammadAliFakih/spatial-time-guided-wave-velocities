@@ -27,7 +27,7 @@
 %
 % Helper used by steps 3 and 4: getPeaks.m
 %
-% Laser-vibrometer area scans saved with the experiment-details naming
-% (e.g. 'H_myPlate_50kHz_areaScan_800mus_PZT1.mat'): set dataFile = '' and fill in the
+% Line scans extracted from laser-vibrometer area scans and saved with the experiment-details
+% naming (e.g. 'H_myPlate_150kHz_areaScan_400mus_PZT1.mat'): set dataFile = '' and fill in the
 % experiment details in steps 3-5; if their scan order is reversed with respect to the
 % position vector, also set flipLineScan = 1 in steps 3 and 4.

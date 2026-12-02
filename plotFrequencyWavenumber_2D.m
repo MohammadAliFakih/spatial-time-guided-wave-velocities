@@ -13,13 +13,13 @@ clc
 %% Inputs to change
 fr = 150; % centre frequency [kHz]
 fr_plot = fr; % frequency at which the wavenumber slice is plotted [kHz]
-lineScan = 'hortLineScan_normalized'; % 'hortLineScan_normalized', or 'vertLineScan_normalized' (area scans only)
+lineScan = 'hortLineScan_normalized'; % 'hortLineScan_normalized'; 'vertLineScan_normalized' exists only in files made from laser-vibrometer area scans (vertical line through the actuator)
 
 % Data file: give its name directly (e.g. a file saved by prepareLineScan.m) ...
 dataFile = 'synthetic_150kHz_lineScan.mat';
 % ... or set dataFile = '' to build the name from the experiment details below, as in
 % <statePrefix><plateName>_<fr>kHz_areaScan_<measurmentTimeNeeded>mus_<actuator><description>.mat
-% (e.g. 'H_myPlate_150kHz_areaScan_400mus_PZT1.mat', the naming used for laser-vibrometer area scans)
+% (e.g. 'H_myPlate_150kHz_areaScan_400mus_PZT1.mat', the naming used for line scans extracted from laser-vibrometer area scans)
 plateName = 'myPlate';      % plate/specimen name
 actuator  = 'PZT1';         % actuator label, e.g. 'PZT1', 'PZT2'
 statePrefix = 'H_';         % 'H_' (healthy), 'D_', 'D1_', or 'D2_' (damaged); first part of the file name
